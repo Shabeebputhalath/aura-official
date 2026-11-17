@@ -41,8 +41,8 @@ const cols = [
   {
     heading: 'Contact',
     links: [
-      { label: 'hello@auraai.studio', href: 'mailto:hello@auraai.studio' },
-      { label: '+91 000 000 0000',    href: 'tel:+910000000000' },
+      { label: 'zwlh786@gmail.com', href: 'mailto:zwlh786@gmail.com' },
+      { label: ' +91 88912 52902 ',    href: 'tel:+91 88912 52902' },
       { label: 'Remote · Worldwide',  href: '#' },
     ],
   },

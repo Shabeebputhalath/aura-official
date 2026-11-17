@@ -216,7 +216,7 @@ function App() {
           <FAQ />
           <WhyAIHuman />
           {/* <Process /> */}
-          {/* <Pricing /> */}
+          <Pricing /> 
           {/* <Testimonials /> */}
           <Contact />
           {/* <FinalCTA /> */}
