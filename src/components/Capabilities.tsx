@@ -12,8 +12,8 @@ interface Reel {
   is_active: boolean;
 }
 
-/* ── Fallback static reels — shown only when DB returns nothing ─────────── */
-const FALLBACK: Reel[] = [
+/* ── The 8 local videos — always shown ──────────────────────────────────── */
+const LOCAL_VIDEOS: Reel[] = [
   { id: 'v1', label: 'Camel',     video_url: '/videos/camel.mp4',   embed_code: null, sort_order: 1, is_active: true },
   { id: 'v2', label: 'Fragrance', video_url: '/videos/frag.mp4',    embed_code: null, sort_order: 2, is_active: true },
   { id: 'v3', label: 'Grandpa',   video_url: '/videos/grandpa.mp4', embed_code: null, sort_order: 3, is_active: true },
@@ -27,19 +27,34 @@ const FALLBACK: Reel[] = [
 /* ── Section ─────────────────────────────────────────────────────────────── */
 export default function Capabilities() {
   const { ref, visible } = useReveal();
-  const [reels, setReels] = useState<Reel[]>(FALLBACK);
+  // Always start with the 8 local videos
+  const [reels, setReels] = useState<Reel[]>(LOCAL_VIDEOS);
   const [dbLoaded, setDbLoaded] = useState(false);
 
-  /* Fetch active reels from Supabase on mount */
+  /* Fetch from DB and merge social links into the fixed 8 local videos */
   useEffect(() => {
     supabase
       .from('capabilities')
       .select('id, label, video_url, embed_code, sort_order, is_active')
-      .eq('is_active', true)
       .order('sort_order', { ascending: true })
-      .then(({ data, error }) => {
-        if (!error && data && data.length > 0) {
-          setReels(data as Reel[]);
+      .then(({ data }) => {
+        if (data && data.length > 0) {
+          // Merge: for each local video, pick up embed_code (social link) from
+          // the matching DB row (matched by label, case-insensitive).
+          // The local video_url is always used — DB video_url is ignored.
+          const dbMap = new Map(
+            (data as Reel[]).map(r => [r.label.toLowerCase(), r])
+          );
+          setReels(
+            LOCAL_VIDEOS.map(local => {
+              const dbRow = dbMap.get(local.label.toLowerCase());
+              return {
+                ...local,
+                // Only carry over the social link from DB
+                embed_code: dbRow?.embed_code ?? local.embed_code,
+              };
+            })
+          );
         }
         setDbLoaded(true);
       });
@@ -155,7 +170,7 @@ function ReelCard({ reel, index }: { reel: Reel; index: number }) {
         <video
           ref={videoRef}
           src={reel.video_url}
-          muted loop playsInline preload="metadata"
+          loop playsInline preload="metadata"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onError={() => setFailed(true)}

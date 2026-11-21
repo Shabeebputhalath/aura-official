@@ -183,7 +183,7 @@ export default function About() {
                   fontStyle:           'italic',
                 }}
               >
-                Swalih Parathakkad
+                Muhammed Swalih 
               </span>
               , delivers premium AI video{' '}services.
             </h2>
