@@ -214,10 +214,10 @@ function App() {
           <Capabilities />
           <Services />
           <FAQ />
+          <Testimonials />
           <WhyAIHuman />
           {/* <Process /> */}
-          <Pricing /> 
-          {/* <Testimonials /> */}
+          <Pricing />
           <Contact />
           {/* <FinalCTA /> */}
         </main>

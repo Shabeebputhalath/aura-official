@@ -73,6 +73,7 @@ export interface Testimonial {
   quote: string;
   avatar_url: string;
   is_published: boolean;
+  rating: number;          // 1–5 stars, defaults to 5
   sort_order: number;
   created_at: string;
   updated_at: string;

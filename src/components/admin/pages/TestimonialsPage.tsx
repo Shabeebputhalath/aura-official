@@ -11,7 +11,8 @@ import { PageHeader, EmptyState, LoadingSpinner } from '@/components/admin/PageS
 import { useToast } from '@/components/admin/Toast';
 
 const emptyForm = {
-  client_name: '', company: '', position: '', quote: '', avatar_url: '', is_published: true,
+  client_name: '', company: '', position: '', quote: '', avatar_url: '',
+  rating: 5, is_published: true,
 };
 
 export function TestimonialsPage() {
@@ -41,7 +42,8 @@ export function TestimonialsPage() {
   function openEdit(t: Testimonial) {
     setForm({
       client_name: t.client_name, company: t.company, position: t.position,
-      quote: t.quote, avatar_url: t.avatar_url, is_published: t.is_published,
+      quote: t.quote, avatar_url: t.avatar_url,
+      rating: t.rating ?? 5, is_published: t.is_published,
     });
     setEditId(t.id);
     setModalOpen(true);
@@ -55,8 +57,7 @@ export function TestimonialsPage() {
       const { error } = await supabase
         .from('testimonials')
         .update({ ...form, updated_at: new Date().toISOString() })
-        .eq('id', editId);
-      if (error) { toast('Failed to update testimonial', 'error'); setSaving(false); return; }
+        .eq('id', editId);      if (error) { toast('Failed to update testimonial', 'error'); setSaving(false); return; }
       toast('Testimonial updated');
     } else {
       const maxOrder = testimonials.length > 0
@@ -280,6 +281,36 @@ export function TestimonialsPage() {
             onChange={e => setForm(f => ({ ...f, quote: e.target.value }))}
             placeholder="What the client said about working with AURA AI..."
           />
+
+          {/* Star rating picker */}
+          <div>
+            <label className="mb-3 block text-xs font-medium uppercase tracking-[0.15em] text-ink-300">
+              Rating
+            </label>
+            <div className="flex items-center gap-2">
+              {[1, 2, 3, 4, 5].map(n => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setForm(f => ({ ...f, rating: n }))}
+                  className="transition-transform hover:scale-110 focus:outline-none"
+                  title={`${n} star${n > 1 ? 's' : ''}`}
+                >
+                  <svg width="28" height="28" viewBox="0 0 24 24"
+                    fill={n <= form.rating ? '#a89aff' : 'none'}
+                    stroke={n <= form.rating ? '#a89aff' : 'rgba(255,255,255,0.25)'}
+                    strokeWidth="1.5"
+                    style={{ transition: 'fill 0.15s, stroke 0.15s' }}
+                  >
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                  </svg>
+                </button>
+              ))}
+              <span className="ml-2 text-xs text-ink-400">
+                {form.rating} star{form.rating !== 1 ? 's' : ''}
+              </span>
+            </div>
+          </div>
           <Toggle
             checked={form.is_published}
             onChange={v => setForm(f => ({ ...f, is_published: v }))}

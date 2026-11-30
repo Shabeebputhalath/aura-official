@@ -226,18 +226,15 @@ export default function Contact() {
               </div>
 
               {/* H1 */}
-              <h1 className="ct-h1" style={{
-                fontWeight:300,
-                fontSize:'clamp(2.5rem,5vw,4.5rem)',
-                lineHeight:1.1,
-                letterSpacing:'.2px',
-                margin:'0 0 1.5rem',
-                background:'linear-gradient(180deg,#ffffff 20%,#c9c0ef 100%)',
-                WebkitBackgroundClip:'text',backgroundClip:'text',
-                WebkitTextFillColor:'transparent',
-                filter:'drop-shadow(0 0 20px rgba(167,139,250,.5))',
+              <h1 className="ct-h1 font-display" style={{
+                fontWeight: 700,
+                fontSize: 'clamp(2.5rem,5vw,4.5rem)',
+                lineHeight: 1.1,
+                letterSpacing: '-0.02em',
+                margin: '0 0 1.5rem',
+                color: '#ffffff',
               }}>
-                Get in Touch<br/>with Us
+                Get in Touch<br/><span className="text-gradient-accent">with Us</span>
               </h1>
 
               {/* Sub */}
