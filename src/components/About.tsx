@@ -78,10 +78,10 @@ function StatItem({
 }
 
 const STATS = [
-  { value: 58,  suffix: '+', label: 'Satisfied Clients'    },
-  { value: 123, suffix: '+', label: 'Projects'             },
+  { value: 35,  suffix: '+', label: 'Satisfied Clients'    },
+  { value: 50, suffix: '+', label: 'Projects'             },
   { value: 7,   suffix: '+', label: 'Different Industries' },
-  { value: 322, suffix: '+', label: 'Collaborators'        },
+  { value: 25, suffix: '+', label: 'Collaborators'        },
 ];
 
 /* ─────────────────────────────────────────────────────────────────
